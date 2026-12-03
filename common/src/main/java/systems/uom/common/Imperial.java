@@ -234,7 +234,7 @@ public final class Imperial extends AbstractSystemOfUnits {
      * A unit of volume equal to <code>20 {@link #MINIM}</code> (standard name
      * <code>fl scr</code>).
      */
-    public static final Unit<Volume> FLUID_SCRUPLE = addUnit(MINIM.multiply(60), "fl scr", true);
+    public static final Unit<Volume> FLUID_SCRUPLE = addUnit(MINIM.multiply(20), "fl scr", true);
 
     /**
      * A unit of volume equal to <code>3 {@link #FLUID_SCRUPLE}</code> (standard
