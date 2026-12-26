@@ -95,4 +95,10 @@ public class CLDRTest {
 		assertEquals(KILOBYTE, AbstractUnit.parse("kB"));
 		assertEquals(KIBIBYTE, AbstractUnit.parse("KiB"));
 	}
+
+	@Test
+	public void testDefinitionValues() {
+		assertEquals(745.69987, HORSEPOWER.getConverterTo(WATT).convert(1d), 1e-5);
+		assertEquals(25.4, INCH_HG.getConverterTo(MILLIMETER_OF_MERCURY).convert(1d), 1e-9);
+	}
 }

@@ -320,7 +320,7 @@ public final class UCUM extends AbstractSystemOfUnits {
     // CGS UNITS: UCUM 4.3 §33 //
     /////////////////////////////
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
-    public static final Unit<WaveNumber> KAYSER = addUnit(SI.RECIPROCAL_METRE.divide(100));
+    public static final Unit<WaveNumber> KAYSER = addUnit(SI.RECIPROCAL_METRE.multiply(100));
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
     public static final Unit<Acceleration> GAL = addUnit(
 	    new ProductUnit<Acceleration>(CENTI(METER).divide(SECOND.pow(2))));
@@ -357,7 +357,7 @@ public final class UCUM extends AbstractSystemOfUnits {
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
     public static final Unit<Luminance> LAMBERT = addUnit(new ProductUnit<Luminance>(STILB.divide(PI)));
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
-    public static final Unit<Illuminance> PHOT = addUnit(LUX.divide(1E4));
+    public static final Unit<Illuminance> PHOT = addUnit(LUX.multiply(1E4));
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
     public static final Unit<Radioactivity> CURIE = addUnit(Units.BECQUEREL.multiply(3.7E10));
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
@@ -365,13 +365,13 @@ public final class UCUM extends AbstractSystemOfUnits {
     // add later when JMQ issue fixed
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
     public static final Unit<RadiationDoseAbsorbed> RAD = addUnit(
-	    new ProductUnit<RadiationDoseAbsorbed>(ERG.divide(Units.GRAM.multiply(100))));
+	    new ProductUnit<RadiationDoseAbsorbed>(ERG.multiply(100).divide(Units.GRAM)));
     // public static final Unit<RadiationDoseAbsorbed> RAD = addUnit(new
     // ProductUnit<RadiationDoseAbsorbed>(
     // ERG.divide(Units.GRAM).multiply(100)));
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
     public static final Unit<RadiationDoseEffective> REM = addUnit(
-	    new ProductUnit<RadiationDoseEffective>(ERG.divide(Units.GRAM.multiply(100))));
+	    new ProductUnit<RadiationDoseEffective>(ERG.multiply(100).divide(Units.GRAM)));
     // public static final Unit<RadiationDoseEffective> REM = addUnit(new
     // AlternateUnit<RadiationDoseEffective>(
     // RAD, RAD.getSymbol())); // TODO are symbols for RAD and REM same?
@@ -455,7 +455,7 @@ public final class UCUM extends AbstractSystemOfUnits {
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
     public static final Unit<Length> RAMDEN_CHAIN_US_SURVEY = addUnit(FOOT_US_SURVEY.multiply(100));
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
-    public static final Unit<Length> RAMDEN_LINK_US_SURVEY = addUnit(CHAIN_US_SURVEY.divide(100));
+    public static final Unit<Length> RAMDEN_LINK_US_SURVEY = addUnit(RAMDEN_CHAIN_US_SURVEY.divide(100));
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
     public static final Unit<Length> FATHOM_US_SURVEY = addUnit(FOOT_US_SURVEY.multiply(6));
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
@@ -658,7 +658,7 @@ public final class UCUM extends AbstractSystemOfUnits {
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
     public static final Unit<Temperature> FAHRENHEIT = addUnit(RANKINE.shift(459.67));
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
-    public static final Unit<Temperature> REAUMUR = addUnit((KELVIN.multiply(4).divide(5)).shift(218.52));
+    public static final Unit<Temperature> REAUMUR = addUnit((KELVIN.multiply(5).divide(4)).shift(218.52));
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
     public static final Unit<Energy> CALORIE_AT_15C = addUnit(JOULE.multiply(41858).divide(10000));
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
@@ -691,7 +691,7 @@ public final class UCUM extends AbstractSystemOfUnits {
     public static final Unit<Energy> BTU = addUnit(BTU_THERMOCHEMICAL);
     /** As per <a href="http://ucum.org/">UCUM</a> standard. */
     public static final Unit<Power> HORSEPOWER = addUnit(
-	    new ProductUnit<Power>(FOOT_INTERNATIONAL.multiply(POUND_FORCE).divide(SECOND)));
+	    new ProductUnit<Power>(FOOT_INTERNATIONAL.multiply(550).multiply(POUND_FORCE).divide(SECOND)));
 
     ////////////////////////////////////////////
     // CLINICAL MEDICINE UNITS: UCUM 4.5 §44 //
