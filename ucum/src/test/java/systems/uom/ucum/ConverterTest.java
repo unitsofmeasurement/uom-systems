@@ -38,6 +38,7 @@ import javax.measure.quantity.Temperature;
 
 import org.junit.jupiter.api.Test;
 
+import si.uom.SI;
 import tech.units.indriya.function.RationalNumber;
 import tech.units.indriya.quantity.Quantities;
 
@@ -64,6 +65,17 @@ public class ConverterTest {
     Quantity<Temperature> sut = Quantities.getQuantity(1d, KELVIN).to(REAUMUR);
     assertNotNull(sut);
     assertEquals(REAUMUR, sut.getUnit());
-    assertEquals(RationalNumber.of(-217.27d), sut.getValue());
+    assertEquals(RationalNumber.of(-217.72d), sut.getValue());
+  }
+
+  /** Definition values as in tables 5 to 17 of the UCUM specification. */
+  @Test
+  public void testDefinitionValues() {
+    assertEquals(100d, KAYSER.getConverterTo(SI.RECIPROCAL_METRE).convert(1d), 1e-9);
+    assertEquals(1e4, PHOT.getConverterTo(LUX).convert(1d), 1e-6);
+    assertEquals(0.01, RAD.getConverterTo(GRAY).convert(1d), 1e-12);
+    assertEquals(0.01, REM.getConverterTo(SIEVERT).convert(1d), 1e-12);
+    assertEquals(1d, RAMDEN_LINK_US_SURVEY.getConverterTo(FOOT_US_SURVEY).convert(1d), 1e-12);
+    assertEquals(745.69987, HORSEPOWER.getConverterTo(WATT).convert(1d), 1e-5);
   }
 }

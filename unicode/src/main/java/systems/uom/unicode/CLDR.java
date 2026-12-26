@@ -268,7 +268,7 @@ public final class CLDR extends AbstractSystemOfUnits {
      * 
      * @stable ICU 53
      */
-    public static final Unit<Pressure> INCH_HG = addUnit(MILLIMETER_OF_MERCURY.multiply(0.0393701), 
+    public static final Unit<Pressure> INCH_HG = addUnit(MILLIMETER_OF_MERCURY.multiply(254).divide(10), 
     		"Inch of Mercury", "in-hg");
 
     /** As per <a href="http//cldr.unicode.org/">CLDR</a> standard. */
@@ -900,7 +900,7 @@ public final class CLDR extends AbstractSystemOfUnits {
      * 
      * @stable ICU 53
      */
-    public static final Unit<Power> HORSEPOWER = addUnit(new ProductUnit<Power>(FOOT_INTERNATIONAL.multiply(POUND_FORCE).divide(SECOND)));
+    public static final Unit<Power> HORSEPOWER = addUnit(new ProductUnit<Power>(FOOT_INTERNATIONAL.multiply(550).multiply(POUND_FORCE).divide(SECOND)));
 
     /**
      * Constant for unit of pressure: pound-per-square-inch
